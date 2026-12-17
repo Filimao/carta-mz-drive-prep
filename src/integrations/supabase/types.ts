@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -38,6 +39,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           description: string
@@ -67,6 +69,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -99,6 +102,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day?: string
@@ -126,6 +130,7 @@ export type Database = {
           question_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -157,6 +162,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -175,33 +181,6 @@ export type Database = {
         }
         Relationships: []
       }
-      product_events: {
-        Row: {
-          created_at: string
-          event_name: string
-          id: string
-          plan: string | null
-          source_path: string
-          user_id: string | null
-        }
-        Insert: {
-          created_at?: string
-          event_name: string
-          id?: string
-          plan?: string | null
-          source_path: string
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          event_name?: string
-          id?: string
-          plan?: string | null
-          source_path?: string
-          user_id?: string | null
-        }
-        Relationships: []
-      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -217,6 +196,7 @@ export type Database = {
           updated_at: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -262,6 +242,7 @@ export type Database = {
           total_pages: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -318,6 +299,7 @@ export type Database = {
           tip: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           correct_answer: string
@@ -396,6 +378,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -436,7 +419,7 @@ export type Database = {
       quiz_sessions: {
         Row: {
           completed_at: string | null
-          config: Json
+          config: NonNullable<Json>
           correct_count: number
           created_at: string
           id: string
@@ -448,9 +431,10 @@ export type Database = {
           user_id: string
           wrong_count: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           correct_count?: number
           created_at?: string
           id?: string
@@ -464,7 +448,7 @@ export type Database = {
         }
         Update: {
           completed_at?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           correct_count?: number
           created_at?: string
           id?: string
@@ -489,6 +473,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           correct_streak?: number
           id?: string
@@ -536,6 +521,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_mzn: number
           created_at?: string
@@ -581,6 +567,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_expiracao?: string | null
@@ -616,6 +603,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           category_id?: string | null
@@ -657,6 +645,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_code: string
           earned_at?: string
@@ -686,6 +675,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -724,7 +714,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_plan_status: { Args: never; Returns: Json }
+      my_plan_status: { Args: Record<PropertyKey, never>; Returns: Json }
       registar_progresso: {
         Args: { p_manter_streak?: boolean; p_xp_ganho: number }
         Returns: undefined
