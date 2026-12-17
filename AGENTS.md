@@ -16,3 +16,4 @@
 - The learner signs catalog combines bundled standard diagrams with active public symbols; persist category UUIDs rather than slugs.
 - Colour is theme-driven: declare new palettes as token blocks in src/styles.css (`.dark`, `.midnight`, `.light`, `.whiteblue`) and consume them through semantic utilities; never hardcode white, black or alpha overlays in components.
 - Account creation is a guest-only flow: authenticated sessions must never reach the register UI or account-creation calls to action.
+- The Android app is Expo and exchanges shared account and study data through typed phone API operations, keeping direct database access out of installed app builds.

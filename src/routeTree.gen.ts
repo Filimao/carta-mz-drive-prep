@@ -32,6 +32,9 @@ import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminPagamentosRouteImport } from './routes/_authenticated/admin/pagamentos'
+import { Route as ApiPublicSessionsRouteImport } from './routes/api/public/sessions'
+import { Route as ApiPublicStudyRouteImport } from './routes/api/public/study'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -148,6 +151,21 @@ const AuthenticatedAdminPagamentosRoute =
     path: '/admin/pagamentos',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicSessionsRoute = ApiPublicSessionsRouteImport.update({
+  id: '/api/public/sessions',
+  path: '/api/public/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStudyRoute = ApiPublicStudyRouteImport.update({
+  id: '/api/public/study',
+  path: '/api/public/study',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -171,6 +189,9 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/api/chat': typeof ApiChatRoute
   '/admin/pagamentos': typeof AuthenticatedAdminPagamentosRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/study': typeof ApiPublicStudyRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -195,6 +216,9 @@ export interface FileRoutesByTo {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/api/chat': typeof ApiChatRoute
   '/admin/pagamentos': typeof AuthenticatedAdminPagamentosRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/study': typeof ApiPublicStudyRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -221,6 +245,9 @@ export interface FileRoutesById {
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/admin/pagamentos': typeof AuthenticatedAdminPagamentosRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/study': typeof ApiPublicStudyRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -247,6 +274,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/api/chat'
     | '/admin/pagamentos'
+    | '/api/public/sessions'
+    | '/api/public/study'
+    | '/api/public/version'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -271,6 +301,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/api/chat'
     | '/admin/pagamentos'
+    | '/api/public/sessions'
+    | '/api/public/study'
+    | '/api/public/version'
     | '/admin'
   id:
     | '__root__'
@@ -296,6 +329,9 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/api/chat'
     | '/_authenticated/admin/pagamentos'
+    | '/api/public/sessions'
+    | '/api/public/study'
+    | '/api/public/version'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -320,6 +356,9 @@ export interface RootRouteChildren {
   SinaisRoute: typeof SinaisRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiPublicSessionsRoute: typeof ApiPublicSessionsRoute
+  ApiPublicStudyRoute: typeof ApiPublicStudyRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -485,6 +524,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPagamentosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/sessions': {
+      id: '/api/public/sessions'
+      path: '/api/public/sessions'
+      fullPath: '/api/public/sessions'
+      preLoaderRoute: typeof ApiPublicSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/study': {
+      id: '/api/public/study'
+      path: '/api/public/study'
+      fullPath: '/api/public/study'
+      preLoaderRoute: typeof ApiPublicStudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -524,6 +584,9 @@ const rootRouteChildren: RootRouteChildren = {
   SinaisRoute: SinaisRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiPublicSessionsRoute: ApiPublicSessionsRoute,
+  ApiPublicStudyRoute: ApiPublicStudyRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
